@@ -7,13 +7,14 @@ def main():
 
 
 def products():
-    print("1. Dress")
-    print("2. Skirt")
+    categories = []
+    for index, cat in enumerate(CLOTHES):
+        categories.append(cat)
+        print(f"{index+1}. {cat.capitalize()}")
+
     choice = input("Choose a category number:")
-    if choice == "1":
-        category("dress")
-    if choice == "2":
-        category("skirt")
+    category_index = int(choice) - 1
+    category(categories[category_index])
 
 
 def product(picked_item: Cloth):

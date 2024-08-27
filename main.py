@@ -1,44 +1,43 @@
-CLOTHES = {
-    "dress": [
-        "cute blue dress",
-        "dotted dress"
-    ],
-    "skirt": [
-        "short plated skirt",
-        "long flower skirt"
-    ]
-}
+from products import CLOTHES, Cloth
 
 
 def main():
-    print("Witaj w Świecie Zakupów")
+    print("Welcome to the Shopping Center!")
     main_menu()
 
 
 def products():
-    print("1. Sukienki")
-    print("2. Spódnice")
-    choice = input("Wybierz numer kategorii:")
+    print("1. Dress")
+    print("2. Skirt")
+    choice = input("Choose a category number:")
     if choice == "1":
         category("dress")
     if choice == "2":
         category("skirt")
 
 
-def product(picked_item):
-    size = "Out of stock"
+def product(picked_item: Cloth):
+    price = picked_item.price
+    size = picked_item.sizes
+    color = picked_item.color
+    is_avaliable = "Yes" if picked_item.amount > 0 else "No"
+    is_loved = "💗" if picked_item.loved else ""
     print("")
-    print("\033[1m" + picked_item.capitalize() + "\033[0;0m")
+    print("\033[1m" + picked_item.name.capitalize() + "\033[0;0m")
+    print(f"price: {price}")
     print(f"size: {size}")
+    print(f"color: {color}")
+    print(f"avaliable: {is_avaliable}")
+    print(is_loved)
 
 
-
-def category(category_name):
+def category(category_name: str):
     clothes = CLOTHES[category_name]
 
     for index, item in enumerate(clothes):
-        print(f"{index + 1}. {item}")
-    choice = input("Wybierz numer produktu:")
+        is_loved = "💗" if item.loved else ""
+        print(f"{index + 1}. {item.name} {is_loved}")
+    choice = input("Pick a product number:")
     for index, item in enumerate(clothes):
         if choice == str(index + 1):
             product(item)
@@ -57,12 +56,12 @@ def coupons():
 
 
 def main_menu():
-    print("1. Produkty")
-    print("2. Koszyk")
-    print("3. Ulubione")
-    print("4. Twoje kupony")
-    print("0. Wyjdź")
-    choice = input("Wpisz numer aby wybrać:")
+    print("1. Products")
+    print("2. Shopping cart")
+    print("3. Favorite")
+    print("4. Your coupons")
+    print("0. Exit")
+    choice = input("Enter a number to choose:")
     if choice == "1":
         products()
     if choice == "2":

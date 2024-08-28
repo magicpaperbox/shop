@@ -3,6 +3,12 @@ from products import CLOTHES, Cloth
 import users
 
 
+def title(title_input: str):
+    print("-" * len(title_input))
+    print("\033[1m" + title_input.upper() + ":" + "\033[0;0m")
+    print("")
+
+
 def main_menu():
     while True:
         if users.is_logged_in():
@@ -17,6 +23,7 @@ def main():
 
 
 def products():
+    title("categories")
     categories = []
     for index, cat in enumerate(CLOTHES):
         categories.append(cat)
@@ -33,8 +40,8 @@ def product(picked_item: Cloth):
     color = picked_item.color
     is_avaliable = "Yes" if picked_item.amount > 0 else "No"
     is_loved = "💗" if loved_items.is_loved(picked_item.name) else ""
-    print("")
-    print("\033[1m" + picked_item.name.capitalize() + "\033[0;0m")
+
+    title(picked_item.name)
     print(f"price: {price}")
     print(f"size: {", ".join(size)}")
     print(f"color: {color}")
@@ -43,6 +50,7 @@ def product(picked_item: Cloth):
 
 
 def category(category_name: str):
+    title(category_name)
     clothes = CLOTHES[category_name]
 
     for index, item in enumerate(clothes):
@@ -55,21 +63,24 @@ def category(category_name: str):
 
 
 def basket():
-    print("404 not found")
+    title("cart")
 
 
 def show_liked():
+    title("liked")
     for category in CLOTHES:
         for item in CLOTHES[category]:
             if loved_items.is_loved(item.name):
-                print(item.name.capitalize())
+                print("- " + item.name.capitalize())
+    print("")
 
 
 def coupons():
-    print("404 not found")
+    title("coupons")
 
 
 def user_account():
+    title("user account")
     current_user = users.get_current_user()
 
     login = current_user.login
@@ -81,6 +92,7 @@ def user_account():
 
 
 def create_account():
+    title("create account")
     create_login = input("Enter username:")
     create_name = input("Enter your name:")
     add_email = input("Enter you email address:")
@@ -94,15 +106,19 @@ def create_account():
 
 
 def login():
+    title("login")
     ask_login = input("Enter username:")
     success = users.login(ask_login)
     if success:
         print(f"Welcome back {users.get_current_user().name}!")
+        print("")
     else:
         print("Incorrect login, try again")
+        print("")
 
 
 def main_menu_logged_in():
+    title("main menu")
     print("1. Account")
     print("2. Products")
     print("3. Shopping cart")
@@ -112,6 +128,7 @@ def main_menu_logged_in():
     print("0. Exit")
 
     choice = input("Enter a number:")
+    print("")
     if choice == "1":
         user_account()
     if choice == "2":
@@ -129,10 +146,11 @@ def main_menu_logged_in():
 
 
 def main_menu_not_logged_in():
+    title("main menu")
     print("1. Login")
     print("2. Create account")
     print("3. Products")
-
+    print("")
     choice = input("Enter a number:")
     if choice == "1":
         login()

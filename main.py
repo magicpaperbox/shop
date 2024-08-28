@@ -122,8 +122,7 @@ def main_menu_logged_in():
     if choice == "5":
         coupons()
     if choice == "6":
-        users._CURRENT_USER = None
-        main_menu_not_logged_in()
+        users.logout()
     if choice == "0":
         main_menu_logged_in()
 

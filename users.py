@@ -50,4 +50,9 @@ def login(login_input):
         return False
 
 
-__all__ = ["login", "is_logged_in", "get_current_user", "User"]
+def logout():
+    global _CURRENT_USER
+    _CURRENT_USER = None
+
+
+__all__ = ["login", "is_logged_in", "get_current_user", "User", "logout"]

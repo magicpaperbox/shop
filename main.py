@@ -3,10 +3,11 @@ import users
 
 
 def main_menu():
-    if users.is_logged_in():
-        main_menu_logged_in()
-    else:
-        main_menu_not_logged_in()
+    while True:
+        if users.is_logged_in():
+            main_menu_logged_in()
+        else:
+            main_menu_not_logged_in()
 
 
 def main():
@@ -70,18 +71,34 @@ def coupons():
 def user_account():
     current_user = users.get_current_user()
 
-    username = current_user.username
+    login = current_user.login
+    email = current_user.email
     address = current_user.address
-    print(f"Username: {username}")
+    print(f"Login: {login}")
+    print(f"Email: {email}")
     print(f"Address: {address}")
 
 
 def create_account():
-    pass
+    create_login = input("Enter username:")
+    create_name = input("Enter your name:")
+    add_email = input("Enter you email address:")
+    create_address = input("Enter your address:")
+    created = users.register(create_login, create_name, add_email, create_address)
+    if created:
+        print("Your account has been successfully created! You can login now.")
+        login()
+    else:
+        print("This username or email already exists. Please enter another username or email.")
 
 
 def login():
-    pass
+    ask_login = input("Enter username:")
+    success = users.login(ask_login)
+    if success:
+        print(f"Welcome back {users.get_current_user().name}!")
+    else:
+        print("Incorrect login, try again")
 
 
 def main_menu_logged_in():
@@ -105,7 +122,7 @@ def main_menu_logged_in():
     if choice == "5":
         coupons()
     if choice == "6":
-        users.CURRENT_USER = None
+        users._CURRENT_USER = None
         main_menu_not_logged_in()
     if choice == "0":
         main_menu_logged_in()
@@ -121,6 +138,8 @@ def main_menu_not_logged_in():
         login()
     if choice == "2":
         create_account()
+    if choice == "3":
+        products()
     if choice == "0":
         main_menu_not_logged_in()
 

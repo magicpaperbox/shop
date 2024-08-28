@@ -1,4 +1,12 @@
 from products import CLOTHES, Cloth
+import users
+
+
+def main_menu():
+    if users.is_logged_in():
+        main_menu_logged_in()
+    else:
+        main_menu_not_logged_in()
 
 
 def main():
@@ -10,7 +18,7 @@ def products():
     categories = []
     for index, cat in enumerate(CLOTHES):
         categories.append(cat)
-        print(f"{index+1}. {cat.capitalize()}")
+        print(f"{index + 1}. {cat.capitalize()}")
 
     choice = input("Choose a category number:")
     category_index = int(choice) - 1
@@ -26,7 +34,7 @@ def product(picked_item: Cloth):
     print("")
     print("\033[1m" + picked_item.name.capitalize() + "\033[0;0m")
     print(f"price: {price}")
-    print(f"size: {size}")
+    print(f"size: {", ".join(size)}")
     print(f"color: {color}")
     print(f"avaliable: {is_avaliable}")
     print(is_loved)
@@ -48,31 +56,73 @@ def basket():
     print("404 not found")
 
 
-def liked():
-    print("404 not found")
+def show_liked():
+    for category in CLOTHES:
+        for item in CLOTHES[category]:
+            if item.loved:
+                print(item.name.capitalize())
 
 
 def coupons():
     print("404 not found")
 
 
-def main_menu():
-    print("1. Products")
-    print("2. Shopping cart")
-    print("3. Favorite")
-    print("4. Your coupons")
+def user_account():
+    current_user = users.get_current_user()
+
+    username = current_user.username
+    address = current_user.address
+    print(f"Username: {username}")
+    print(f"Address: {address}")
+
+
+def create_account():
+    pass
+
+
+def login():
+    pass
+
+
+def main_menu_logged_in():
+    print("1. Account")
+    print("2. Products")
+    print("3. Shopping cart")
+    print("4. Favorite")
+    print("5. Your coupons")
+    print("6. Log out")
     print("0. Exit")
-    choice = input("Enter a number to choose:")
+
+    choice = input("Enter a number:")
     if choice == "1":
-        products()
+        user_account()
     if choice == "2":
-        basket()
+        products()
     if choice == "3":
-        liked()
+        basket()
     if choice == "4":
+        show_liked()
+    if choice == "5":
         coupons()
+    if choice == "6":
+        users.CURRENT_USER = None
+        main_menu_not_logged_in()
     if choice == "0":
-        main_menu()
+        main_menu_logged_in()
+
+
+def main_menu_not_logged_in():
+    print("1. Login")
+    print("2. Create account")
+    print("3. Products")
+
+    choice = input("Enter a number:")
+    if choice == "1":
+        login()
+    if choice == "2":
+        create_account()
+    if choice == "0":
+        main_menu_not_logged_in()
 
 
 if __name__ == '__main__':

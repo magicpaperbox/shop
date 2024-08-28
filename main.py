@@ -1,3 +1,4 @@
+import loved_items
 from products import CLOTHES, Cloth
 import users
 
@@ -31,7 +32,7 @@ def product(picked_item: Cloth):
     size = picked_item.sizes
     color = picked_item.color
     is_avaliable = "Yes" if picked_item.amount > 0 else "No"
-    is_loved = "💗" if picked_item.loved else ""
+    is_loved = "💗" if loved_items.is_loved(picked_item.name) else ""
     print("")
     print("\033[1m" + picked_item.name.capitalize() + "\033[0;0m")
     print(f"price: {price}")
@@ -45,7 +46,7 @@ def category(category_name: str):
     clothes = CLOTHES[category_name]
 
     for index, item in enumerate(clothes):
-        is_loved = "💗" if item.loved else ""
+        is_loved = "💗" if loved_items.is_loved(item.name) else ""
         print(f"{index + 1}. {item.name} {is_loved}")
     choice = input("Pick a product number:")
     for index, item in enumerate(clothes):
@@ -60,7 +61,7 @@ def basket():
 def show_liked():
     for category in CLOTHES:
         for item in CLOTHES[category]:
-            if item.loved:
+            if loved_items.is_loved(item.name):
                 print(item.name.capitalize())
 
 

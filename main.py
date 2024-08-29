@@ -38,15 +38,21 @@ def product(picked_item: Cloth):
     price = picked_item.price
     size = picked_item.sizes
     color = picked_item.color
-    is_avaliable = "Yes" if picked_item.amount > 0 else "No"
+    is_available = "Yes" if picked_item.amount > 0 else "No"
     is_loved = "💗" if loved_items.is_loved(picked_item.name) else ""
 
     title(picked_item.name)
     print(f"price: {price}")
     print(f"size: {", ".join(size)}")
     print(f"color: {color}")
-    print(f"avaliable: {is_avaliable}")
+    print(f"available: {is_available}")
     print(is_loved)
+
+    action = input("Click 'l' to like 'd' to dislike or click 'o' to add to cart.\n")
+    if action == "l":
+        loved_items.user_wants_to_like(picked_item.name)
+    if action == "d":
+        loved_items.user_no_like(picked_item.name)
 
 
 def category(category_name: str):
@@ -73,6 +79,7 @@ def show_liked():
             if loved_items.is_loved(item.name):
                 print("- " + item.name.capitalize())
     print("")
+
 
 
 def coupons():

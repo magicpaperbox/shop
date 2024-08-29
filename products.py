@@ -19,3 +19,10 @@ CLOTHES: dict[str, list[Cloth]] = {
         Cloth(name="long flower skirt", sizes=["M"], color="yellow", amount=5, price=110)
     ]
 }
+
+
+def find_product_by_name(product) -> Cloth:
+    for category in CLOTHES:
+        for cloth in CLOTHES[category]:
+            if cloth.name == product:
+                return cloth

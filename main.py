@@ -1,7 +1,7 @@
-import loved_items
-import basket
-import products
-from products import CLOTHES, Cloth
+from clothes import _CLOTHES, Cloth
+import loved_clothes
+import shopping_cart
+import clothes
 import users
 
 
@@ -27,21 +27,21 @@ def main():
 def show_categories():
     title("categories")
     categories = []
-    for index, cat in enumerate(CLOTHES):
+    for index, cat in enumerate(_CLOTHES):
         categories.append(cat)
         print(f"{index + 1}. {cat.capitalize()}")
 
     choice = input("Choose a category number:")
     category_index = int(choice) - 1
-    show_products_in_category(categories[category_index])
+    show_clothes_in_category(categories[category_index])
 
 
-def show_product(picked_item: Cloth):
+def show_cloth(picked_item: Cloth):
     price = picked_item.price
     size = picked_item.sizes
     color = picked_item.color
     is_available = "Yes" if picked_item.amount > 0 else "No"
-    is_loved = "💗" if loved_items.is_loved(picked_item.name) else ""
+    is_loved = "💗" if loved_clothes.is_loved(picked_item.name) else ""
 
     title(picked_item.name)
     print(f"price: {price}")
@@ -52,54 +52,54 @@ def show_product(picked_item: Cloth):
 
     action = input("Click 'l' to like 'd' to dislike or click 'o' to add to cart.\n")
     if action == "l":
-        loved_items.user_wants_to_like(picked_item.name)
+        loved_clothes.love_cloth(picked_item.name)
     if action == "d":
-        loved_items.user_no_like(picked_item.name)
+        loved_clothes.no_longer_love_cloth(picked_item.name)
     if action == "o":
-        basket.add_to_cart(picked_item.name)
+        shopping_cart.add_to_cart(picked_item.name)
 
 
-def show_products_in_category(category_name: str):
+def show_clothes_in_category(category_name: str):
     title(category_name)
-    clothes = CLOTHES[category_name]
+    clothes = _CLOTHES[category_name]
 
     for index, item in enumerate(clothes):
-        is_loved = "💗" if loved_items.is_loved(item.name) else ""
+        is_loved = "💗" if loved_clothes.is_loved(item.name) else ""
         print(f"{index + 1}. {item.name} {is_loved}")
-    choice = input("Pick a product number:")
+    choice = input("Pick an item number:")
     for index, item in enumerate(clothes):
         if choice == str(index + 1):
-            show_product(item)
+            show_cloth(item)
 
 
-def show_basket():
+def show_shopping_cart():
     title("cart")
-    basket_items = basket.get_items()
+    shopping_cart_items = shopping_cart.get_items()
     summary = 0
-    for index, item in enumerate(basket_items):
-        summary += (products.find_product_by_name(item.product).price * item.order_amount)
-        print(f"{index + 1}. {item.product} x {item.order_amount}")
+    for index, item in enumerate(shopping_cart_items):
+        summary += clothes.find_by_name(item.cloth).price * item.order_amount
+        print(f"{index + 1}. {item.cloth} x {item.order_amount}")
     summary = discount(summary)
     print(f"Total: {summary}$")
 
     action = input("To change amount press number, then '+' or '-'.")
     if action.endswith("+"):
         index = int(action.strip("+")) - 1
-        chosen_item = basket_items[index]
-        basket.add_to_cart(chosen_item.product)
-        show_basket()
+        chosen_item = shopping_cart_items[index]
+        shopping_cart.add_to_cart(chosen_item.cloth)
+        show_shopping_cart()
     elif action.endswith("-"):
         index = int(action.strip("-")) - 1
-        chosen_item = basket_items[index]
-        basket.remove_from_cart(chosen_item.product)
-        show_basket()
+        chosen_item = shopping_cart_items[index]
+        shopping_cart.remove_from_cart(chosen_item.cloth)
+        show_shopping_cart()
 
 
-def show_liked():
-    title("liked")
-    for category in CLOTHES:
-        for item in CLOTHES[category]:
-            if loved_items.is_loved(item.name):
+def show_loved():
+    title("loved")
+    for category in _CLOTHES:
+        for item in _CLOTHES[category]:
+            if loved_clothes.is_loved(item.name):
                 print("- " + item.name.capitalize())
     print("")
 
@@ -109,9 +109,9 @@ def show_coupons():
     print("Spend 1000$ get 5% discount! (unlimited)")
 
 
-def discount(total):
+def discount(total: int) -> int:
     if total >= 1000:
-        return 0.95 * total
+        return int(0.95 * total)
     else:
         return total
 
@@ -157,7 +157,7 @@ def show_login_view():
 def show_main_menu_logged_in():
     title("main menu")
     print("1. Account")
-    print("2. Products")
+    print("2. Clothes")
     print("3. Shopping cart")
     print("4. Favorite")
     print("5. Your coupons")
@@ -171,9 +171,9 @@ def show_main_menu_logged_in():
     if choice == "2":
         show_categories()
     if choice == "3":
-        show_basket()
+        show_shopping_cart()
     if choice == "4":
-        show_liked()
+        show_loved()
     if choice == "5":
         show_coupons()
     if choice == "6":
@@ -186,7 +186,7 @@ def show_main_menu_not_logged_in():
     title("main menu")
     print("1. Login")
     print("2. Create account")
-    print("3. Products")
+    print("3. Clothes")
     print("")
     choice = input("Enter a number:")
     if choice == "1":

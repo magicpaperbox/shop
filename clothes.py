@@ -7,7 +7,7 @@ class Cloth:
         self.price = price
 
 
-CLOTHES: dict[str, list[Cloth]] = {
+_CLOTHES: dict[str, list[Cloth]] = {
 
     "dress": [
         Cloth(name="cute blue dress", sizes=["S", "M", "L"], color="blue", amount=20, price=100),
@@ -21,8 +21,9 @@ CLOTHES: dict[str, list[Cloth]] = {
 }
 
 
-def find_product_by_name(product) -> Cloth:
-    for category in CLOTHES:
-        for cloth in CLOTHES[category]:
-            if cloth.name == product:
+def find_by_name(cloth_name: str) -> Cloth:
+    for category in _CLOTHES:
+        for cloth in _CLOTHES[category]:
+            if cloth.name == cloth_name:
                 return cloth
+    raise ValueError(f"Cloth {cloth_name} not found!")

@@ -27,3 +27,18 @@ def find_by_name(cloth_name: str) -> Cloth:
             if cloth.name == cloth_name:
                 return cloth
     raise ValueError(f"Cloth {cloth_name} not found!")
+
+
+def find_all_categories() -> list[str]:
+    return list(_CLOTHES.keys())
+
+
+def find_by_category(category: str) -> list[Cloth]:
+    return _CLOTHES[category]
+
+
+def find_all() -> list[Cloth]:
+    all_clothes = []
+    for category in _CLOTHES:
+        all_clothes.extend(_CLOTHES[category])
+    return all_clothes

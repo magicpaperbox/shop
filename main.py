@@ -1,4 +1,4 @@
-from clothes import _CLOTHES, Cloth
+from clothes import Cloth
 import loved_clothes
 import shopping_cart
 import clothes
@@ -26,9 +26,8 @@ def main():
 
 def show_categories():
     title("categories")
-    categories = []
-    for index, cat in enumerate(_CLOTHES):
-        categories.append(cat)
+    categories = clothes.find_all_categories()
+    for index, cat in enumerate(categories):
         print(f"{index + 1}. {cat.capitalize()}")
 
     choice = input("Choose a category number:")
@@ -61,13 +60,13 @@ def show_cloth(picked_item: Cloth):
 
 def show_clothes_in_category(category_name: str):
     title(category_name)
-    clothes = _CLOTHES[category_name]
+    clothes_in_category = clothes.find_by_category(category_name)
 
-    for index, item in enumerate(clothes):
+    for index, item in enumerate(clothes_in_category):
         is_loved = "💗" if loved_clothes.is_loved(item.name) else ""
         print(f"{index + 1}. {item.name} {is_loved}")
     choice = input("Pick an item number:")
-    for index, item in enumerate(clothes):
+    for index, item in enumerate(clothes_in_category):
         if choice == str(index + 1):
             show_cloth(item)
 
@@ -97,10 +96,10 @@ def show_shopping_cart():
 
 def show_loved():
     title("loved")
-    for category in _CLOTHES:
-        for item in _CLOTHES[category]:
-            if loved_clothes.is_loved(item.name):
-                print("- " + item.name.capitalize())
+    all_clothes = clothes.find_all()
+    for cloth in all_clothes:
+        if loved_clothes.is_loved(cloth.name):
+            print("- " + cloth.name.capitalize())
     print("")
 
 

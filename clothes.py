@@ -1,3 +1,6 @@
+import sqlite3
+
+
 class ClothDAO:
     def __init__(self, name: str, sizes: list[str], color: str, amount: int, price: int):
         self.name = name

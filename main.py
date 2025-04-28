@@ -3,6 +3,7 @@ import loved_clothes
 import shopping_cart
 import clothes
 import users
+from database import prepare_database
 
 BOLD_TEXT = "\033[1m"
 RESET_TEXT = "\033[0;0m"
@@ -23,6 +24,7 @@ def show_main_menu():
 
 def main():
     print("Welcome to the Shopping Center!")
+    prepare_database()
     show_main_menu()
 
 

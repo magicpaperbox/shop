@@ -4,10 +4,12 @@ import shopping_cart
 import clothes
 import users
 
+BOLD_TEXT = "\033[1m"
+RESET_TEXT = "\033[0;0m"
 
-def title(title_input: str):
-    print("-" * len(title_input))
-    print("\033[1m" + title_input.upper() + ":" + "\033[0;0m")
+def render_header(header_name: str):
+    print("-" * len(header_name))
+    print(BOLD_TEXT + header_name.upper() + ":" + RESET_TEXT)
     print("")
 
 
@@ -25,7 +27,7 @@ def main():
 
 
 def show_categories():
-    title("categories")
+    render_header("categories")
     categories = clothes.find_all_categories()
     for index, cat in enumerate(categories):
         print(f"{index + 1}. {cat.capitalize()}")
@@ -42,37 +44,43 @@ def show_cloth(picked_item: Cloth):
     is_available = "Yes" if picked_item.amount > 0 else "No"
     is_loved = "💗" if loved_clothes.is_loved(picked_item.name) else ""
 
-    title(picked_item.name)
+    render_header(picked_item.name)
     print(f"price: {price}")
     print(f"size: {", ".join(size)}")
     print(f"color: {color}")
     print(f"available: {is_available}")
     print(is_loved)
 
-    action = input("Click 'l' to like 'd' to dislike or click 'o' to add to cart.\n")
+    action = input("Click 'l' to like 'd' to dislike or click 'o' to add to cart. Click 'x' to go back.\n")
     if action == "l":
         loved_clothes.love_cloth(picked_item.name)
     if action == "d":
         loved_clothes.no_longer_love_cloth(picked_item.name)
     if action == "o":
         shopping_cart.add_to_cart(picked_item.name)
-
+    if action == "x":
+        category = picked_item.category
+        show_clothes_in_category(category)
 
 def show_clothes_in_category(category_name: str):
-    title(category_name)
+    render_header(category_name)
     clothes_in_category = clothes.find_by_category(category_name)
 
     for index, item in enumerate(clothes_in_category):
         is_loved = "💗" if loved_clothes.is_loved(item.name) else ""
         print(f"{index + 1}. {item.name} {is_loved}")
-    choice = input("Pick an item number:")
-    for index, item in enumerate(clothes_in_category):
-        if choice == str(index + 1):
-            show_cloth(item)
+    choice = input("Pick an item number or 'x' to go back.:")
+    if choice == "x":
+        show_categories()
+    else:
+        for index, item in enumerate(clothes_in_category):
+            if choice == str(index + 1):
+                show_cloth(item)
+
 
 
 def show_shopping_cart():
-    title("cart")
+    render_header("cart")
     shopping_cart_items = shopping_cart.get_items()
     summary = 0
     for index, item in enumerate(shopping_cart_items):
@@ -95,7 +103,7 @@ def show_shopping_cart():
 
 
 def show_loved():
-    title("loved")
+    render_header("loved")
     all_clothes = clothes.find_all()
     for cloth in all_clothes:
         if loved_clothes.is_loved(cloth.name):
@@ -104,7 +112,7 @@ def show_loved():
 
 
 def show_coupons():
-    title("coupons")
+    render_header("coupons")
     print("Spend 1000$ get 5% discount! (unlimited)")
 
 
@@ -116,7 +124,7 @@ def discount(total: int) -> int:
 
 
 def show_user_account():
-    title("user account")
+    render_header("user account")
     current_user = users.get_current_user()
 
     login = current_user.login
@@ -128,7 +136,7 @@ def show_user_account():
 
 
 def show_create_account_view():
-    title("create account")
+    render_header("create account")
     create_login = input("Enter username:")
     create_name = input("Enter your name:")
     add_email = input("Enter you email address:")
@@ -142,7 +150,7 @@ def show_create_account_view():
 
 
 def show_login_view():
-    title("login")
+    render_header("login")
     ask_login = input("Enter username:")
     success = users.login(ask_login)
     if success:
@@ -154,7 +162,7 @@ def show_login_view():
 
 
 def show_main_menu_logged_in():
-    title("main menu")
+    render_header("main menu")
     print("1. Account")
     print("2. Clothes")
     print("3. Shopping cart")
@@ -182,7 +190,7 @@ def show_main_menu_logged_in():
 
 
 def show_main_menu_not_logged_in():
-    title("main menu")
+    render_header("main menu")
     print("1. Login")
     print("2. Create account")
     print("3. Clothes")

@@ -26,7 +26,7 @@ def get_current_user() -> User:
     return _CURRENT_USER
 
 
-def _is_email_used(email):
+def _is_email_taken(email):
     for user in _REGISTERED_USERS.values():
         if user.email == email:
             return True
@@ -34,7 +34,7 @@ def _is_email_used(email):
 
 
 def register(login_input: str, name: str, email: str, address: str) -> bool:
-    if login_input not in _REGISTERED_USERS and not _is_email_used(email):
+    if login_input not in _REGISTERED_USERS and not _is_email_taken(email):
         _REGISTERED_USERS[login_input] = User(login_input, name, email, address)
         return True
     else:

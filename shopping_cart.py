@@ -39,7 +39,7 @@ def remove_from_cart(cloth: str) -> None:
                     elif picked.order_amount == 1:
                         _SHOPPING_CARTS[logged_user].remove(picked)
                         return
-
+        #jak ktos ma pusty koszyk to go tez usunac?
 
 def get_items():
     user = users.get_current_user().login
